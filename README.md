@@ -1,51 +1,108 @@
+<p align="center">
+  <img src="assets/banner.svg" alt="MAP LIES — your map is lying to you, here's the proof" width="100%">
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license">
+  <img src="https://img.shields.io/badge/version-1.0.0-green" alt="version 1.0.0">
+  <img src="https://img.shields.io/badge/format-1080%C3%971920%20vertical-yellow" alt="1080x1920 vertical">
+  <img src="https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex%20%7C%20Cursor-purple" alt="works with Claude Code, Codex, Cursor">
+</p>
+
 # gis-explainer-video
 
-An agent skill for making short GIS explainer videos that don't feel like
-someone reading slides at you.
+**An Agent Skill for short vertical GIS explainer videos — hook-first, map-as-prop, no slide-reading.**
 
-Each episode takes one map misconception and dismantles it on screen:
-the map layer peels, drags, shrinks, and gets stamped **LIE**, then
-**BUSTED**. Hook in the first 3 seconds, one physical reveal, one mechanism,
-one practitioner decision rule, one comment-bait question. 60-90 seconds,
-vertical, captions burned in.
+Most GIS education on social media is a slide deck with narration: title card, bullet points, a static map nobody looks at. This skill does the opposite. The map itself is the prop — landmasses peel off the globe, drag across the screen, shrink, stretch, and get stamped **LIE**, then **BUSTED**. One misconception per episode, 60–90 seconds, built to work muted in a feed.
 
-## Why
+> **Episode 1:** *"GREENLAND IS LYING TO YOU"* — Greenland and Africa drawn the same size, the way Mercator taught you. Drag Greenland to the equator and it shrinks to its real size: Africa is **14×** bigger. Then the part most explainers skip — which projection you should actually use, and when.
 
-GIS education on social platforms is mostly screen recordings of ArcGIS
-menus or narrated slide decks. The concepts themselves are visual —
-projections distort, buffers lie across rivers, joins silently drop rows —
-so the format should be visual too. This skill encodes that format as a
-repeatable workflow an AI agent can run end to end: script, storyboard,
-shot generation, narration timing, caption sync, and QA checks.
+---
 
-## What's inside
+## The format
 
-- `SKILL.md` — the workflow, style rules, and accuracy rules
-- `references/style-guide.md` — palette, typography, motion, sound
-- `references/episode-formula.md` — beat-by-beat timing template
-- `references/topic-bank.md` — episode ideas that fit the formula
-- `examples/ep01-greenland-africa.md` — a complete worked episode
-- `scripts/check_script.py` — lint a script before production
-- `scripts/render.py` — reference renderer: programmatic vector animation
-  (real Natural Earth outlines as flat stickers, kinetic type, stamps,
-  synced captions) so landmass shapes never morph
-- `evals/test-prompts.md` — prompts to verify an agent follows the skill
+<p align="center">
+  <img src="assets/formula.svg" alt="The five-beat episode formula: hook, reveal, mechanism, decision, verdict" width="92%">
+</p>
 
-## Install
+| Beat | What happens | Rule |
+|---|---|---|
+| **1 · Hook** (0–3s) | One giant claim + the visual contradiction, readable muted | First frame is the thumbnail |
+| **2 · Reveal** | One clean physical action proves the point — drag, peel, slide, stamp | Shapes never morph; coastlines stay real |
+| **3 · Mechanism** | *Why* it happens, shown as a visual metaphor (peel the globe like an orange) | Metaphor, not definition |
+| **4 · Decision** | The practitioner rule: equal-area to measure, Mercator to navigate, UTM for local work | Tradeoffs, never one "correct" answer |
+| **5 · Verdict** | Stamp flips LIE → BUSTED, ends on a comment question | "What did your map sacrifice?" |
 
-Copy this folder into your agent's skills directory, or point your agent at
-`SKILL.md`. Works with any agent that supports folder-based skills
-(SKILL.md + references + scripts).
+Style system: high-saturation pop palette (yellow / electric blue / pink / green), thick black kinetic type, sticker-style landmasses with white outlines, hard cuts and punch-in zooms, a visual change every 2–3 seconds. Full spec in [`references/style-guide.md`](references/style-guide.md); beat-by-beat construction in [`references/episode-formula.md`](references/episode-formula.md).
 
-## Example
+## Accuracy rules (the part that makes it GIS, not just video)
 
-> Make a 75-second vertical video explaining why Greenland looks as big as
-> Africa, MAP LIES style.
+- **Real outlines only.** Landmasses come from Natural Earth data and are translated / scaled / rotated — never generated, never melted. A coastline the audience can't recognize kills the episode.
+- **Every number sourced, at most two per episode**, ratios preferred ("14× smaller" beats two areas in km²).
+- **No repeated shots** to pad runtime. If a beat is missing, the episode isn't done.
+- **Text is overlaid in post**, never rendered by a video model. Captions are timed from measured narration audio, sentence by sentence.
+- **Metric units** by default. GIS choices presented as tradeoffs with a decision rule, not dogma.
 
-The agent should produce a hook-first script, a five-shot storyboard with
-no repeated shots, stable landmass shapes, sourced numbers only, and
-sentence-synced captions. See `examples/ep01-greenland-africa.md`.
+## Quick start
+
+Install the folder wherever your agent loads skills, then ask:
+
+> "Make a 75-second vertical video explaining why buffer zones lie near rivers."
+> "Script episode 2: the map that makes Russia look bigger than Africa."
+> "Give me ten episode topics about remote sensing misconceptions."
+
+The agent writes the script to the five-beat formula, checks it, and renders. A topic bank with ready-made misconceptions (projections, buffers, spatial joins, NDVI, geocoding, scale, choropleth breaks…) lives in [`references/topic-bank.md`](references/topic-bank.md).
+
+### Check a script before rendering
+
+```bash
+python3 scripts/check_script.py examples/ep01-greenland-africa.md
+```
+
+Verifies hook strength, runtime estimate, number count, and the verdict ending.
+
+### Render
+
+`scripts/render.py` is the programmatic renderer from episode 1: Pillow-drawn vector animation over real country outlines, ffmpeg assembly, sentence-synced captions. It needs Pillow, ffmpeg, a heavy sans font, narration audio with a `timing.json`, and `data/countries-110m.json` (Natural Earth via world-atlas). The style system is fully reusable; scene functions are episode-1-specific and meant to be adapted per topic — the skill tells the agent how.
+
+## Repository layout
+
+```text
+gis-explainer-video/
+├── SKILL.md                        # the skill: formula, style, accuracy rules
+├── README.md                       # you are here
+├── LICENSE                         # MIT
+├── assets/
+│   ├── banner.svg
+│   └── formula.svg
+├── references/
+│   ├── style-guide.md              # palette, type, motion, caption rules
+│   ├── episode-formula.md          # five beats, construction detail
+│   └── topic-bank.md               # misconception topics ready to script
+├── examples/
+│   └── ep01-greenland-africa.md    # full worked episode 1 script
+├── evals/
+│   └── test-prompts.md             # fresh-agent test prompts
+└── scripts/
+    ├── check_script.py             # script lint: hook, runtime, numbers, ending
+    └── render.py                   # episode-1 renderer / style system reference
+```
+
+## Configuration
+
+The format is generic; the identity is yours. Series name, stamp words (LIE/BUSTED or your language's equivalent), narration and caption language, palette, and voice are all configuration — the skill asks or defaults sensibly. Any call-to-action stays outside the educational beats.
+
+## Roadmap
+
+- [ ] Configuration-driven renderer: script JSON in, episode out, no per-topic scene code
+- [ ] Episode 2–5 scripts (buffers, choropleth breaks, NDVI, geocoding)
+- [ ] Caption styles for CJK narration
+- [ ] 16:9 variant for YouTube
+
+## Contributing
+
+New misconception topics and episode scripts are the most valuable contribution — if a map ever lied to you, that's an episode. Renderer improvements welcome too.
 
 ## License
 
-MIT
+MIT © NikolasCH-EN
