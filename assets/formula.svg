@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="240" viewBox="0 0 1100 240">
+  <rect width="1100" height="240" rx="16" fill="#0d1117"/>
+  <g font-family="Arial,Helvetica,sans-serif" text-anchor="middle">
+    <rect x="30" y="70" width="180" height="100" rx="12" fill="#ffd400"/>
+    <text x="120" y="112" font-size="22" font-weight="bold" fill="#111">HOOK</text>
+    <text x="120" y="144" font-size="16" fill="#111">0–3s, works muted</text>
+    <text x="232" y="128" font-size="28" fill="#e6edf3">→</text>
+    <rect x="255" y="70" width="180" height="100" rx="12" fill="#00b4ff"/>
+    <text x="345" y="112" font-size="22" font-weight="bold" fill="#111">REVEAL</text>
+    <text x="345" y="144" font-size="16" fill="#111">one physical action</text>
+    <text x="457" y="128" font-size="28" fill="#e6edf3">→</text>
+    <rect x="480" y="70" width="180" height="100" rx="12" fill="#ff5da2"/>
+    <text x="570" y="112" font-size="21" font-weight="bold" fill="#111">MECHANISM</text>
+    <text x="570" y="144" font-size="16" fill="#111">visual metaphor</text>
+    <text x="682" y="128" font-size="28" fill="#e6edf3">→</text>
+    <rect x="705" y="70" width="180" height="100" rx="12" fill="#37d67a"/>
+    <text x="795" y="112" font-size="22" font-weight="bold" fill="#111">DECISION</text>
+    <text x="795" y="144" font-size="16" fill="#111">practitioner rule</text>
+    <text x="907" y="128" font-size="28" fill="#e6edf3">→</text>
+    <rect x="930" y="70" width="150" height="100" rx="12" fill="#e60023"/>
+    <text x="1005" y="112" font-size="21" font-weight="bold" fill="#fff">VERDICT</text>
+    <text x="1005" y="144" font-size="16" fill="#fff">stamp + question</text>
+    <text x="550" y="42" font-size="26" font-weight="bold" fill="#e6edf3">The five-beat episode formula</text>
+    <text x="550" y="212" font-size="19" fill="#9da7b3">Every episode. No title cards, no bullet points, no repeated shots.</text>
+  </g>
+</svg>
