@@ -1,6 +1,6 @@
 ---
 name: gis-explainer-video
-version: 1.0.0
+version: 1.1.0
 description: Produce short vertical GIS/geospatial explainer videos with a hook-first, map-as-prop style instead of slide-reading. Use when the user wants a GIS concept explained as a 60-90 second social video (TikTok/Reels/Shorts/Threads/X), a script for one, or a repeatable series format for map misconceptions, projections, buffers, spatial joins, remote sensing, or similar topics.
 ---
 

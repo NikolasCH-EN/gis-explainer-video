@@ -4,7 +4,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license">
-  <img src="https://img.shields.io/badge/version-1.0.0-green" alt="version 1.0.0">
+  <img src="https://img.shields.io/badge/version-1.1.0-green" alt="version 1.1.0">
   <img src="https://img.shields.io/badge/format-1080%C3%971920%20vertical-yellow" alt="1080x1920 vertical">
   <img src="https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex%20%7C%20Cursor-purple" alt="works with Claude Code, Codex, Cursor">
 </p>
@@ -92,12 +92,20 @@ gis-explainer-video/
 
 The format is generic; the identity is yours. Series name, stamp words (LIE/BUSTED or your language's equivalent), narration and caption language, palette, and voice are all configuration — the skill asks or defaults sensibly. Any call-to-action stays outside the educational beats.
 
+## New in 1.1.0
+
+- `scripts/render_config.py` — script JSON in, beat frames + manifest
+  out; `aspect: "16:9"` for YouTube, `language: "zh"` for CJK caption
+  wrapping and font selection. See `examples/ep01-script.json`.
+- Episode 2–5 scripts in `examples/`: buffer zones, choropleth
+  breaks, NDVI, geocoding.
+
 ## Roadmap
 
-- [ ] Configuration-driven renderer: script JSON in, episode out, no per-topic scene code
-- [ ] Episode 2–5 scripts (buffers, choropleth breaks, NDVI, geocoding)
-- [ ] Caption styles for CJK narration
-- [ ] 16:9 variant for YouTube
+- [x] Configuration-driven renderer: script JSON in, episode out, no per-topic scene code
+- [x] Episode 2–5 scripts (buffers, choropleth breaks, NDVI, geocoding)
+- [x] Caption styles for CJK narration
+- [x] 16:9 variant for YouTube
 
 ## Contributing
 
